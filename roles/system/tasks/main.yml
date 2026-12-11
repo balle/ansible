@@ -37,7 +37,7 @@
     group: root
     mode: "644"
   register: journald_config
-  when: ansible_os_family == "Debian" or ansible_os_family == "RedHat" or ansible_os_family == "Archlinux"
+  when: ansible_os_family == "Debian"
 
 - name: Restart journald on config change
   ansible.builtin.service:
@@ -70,10 +70,17 @@
 
 - name: Start smartmontools service
   ansible.builtin.service:
+    name: smartd
+    enabled: true
+    state: started
+  when: ansible_os_family == "RedHat"
+
+- name: Start smartmontools service
+  ansible.builtin.service:
     name: smartmontools
     enabled: true
     state: started
-  when: ansible_os_family == "RedHat" or ansible_os_family == "Debian"
+  when: ansible_os_family == "Debian"
 
 - name: Install flatpak
   ansible.builtin.package:

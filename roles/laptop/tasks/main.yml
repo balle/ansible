@@ -6,24 +6,11 @@
     insertbefore: EOF
   when: ansible_os_family == "OpenBSD"
 
-- name: Install anacron
-  ansible.builtin.package:
-    name: anacron
-    state: present
-  when: ansible_os_family == "RedHat" or ansible_os_family == "Debian"
-
-- name: Start anacron service
-  ansible.builtin.service:
-    name: anacron
-    enabled: true
-    state: started
-  when: ansible_os_family == "RedHat" or ansible_os_family == "Debian"
-
 - name: Install tlp
   ansible.builtin.package:
     name: tlp
     state: present
-  when: ansible_os_family == "RedHat" or ansible_os_family == "Debian"
+  when: ansible_os_family == "Debian"
 
 - name: Copy tlp config
   ansible.builtin.copy:
@@ -32,14 +19,18 @@
     owner: root
     group: root
     mode: "644"
-  when: ansible_os_family == "Debian" or ansible_os_family == "RedHat"
+  when: ansible_os_family == "Debian"
 
 - name: Start tlp service
   ansible.builtin.service:
     name: tlp
-    enabled: true
     state: started
-  when: ansible_os_family == "RedHat" or ansible_os_family == "Debian"
+  when: ansible_os_family == "Debian"
+
+- name: Check if logind.conf exists
+  ansible.builtin.stat:
+    path: '/etc/systemd/logind.conf'
+  register: logind_conf
 
 - name: Dont suspend on lid close when on external power
   ansible.builtin.lineinfile:
@@ -47,3 +38,4 @@
     backrefs: true
     regexp: '^\#HandleLidSwitchExternalPower\=suspend$'
     line: 'HandleLidSwitchExternalPower=ignore'
+  when: logind_conf.stat.exists && ansible_os_family == "Debian"

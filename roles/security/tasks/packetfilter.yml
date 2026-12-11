@@ -28,6 +28,7 @@
     backrefs: true
     regexp: '^(.+) icmp (.+)$'
     line: '\1 icmpv6 \2'
+  when: ansible_os_family == 'Debian'
 
 - name: Start iptables service
   ansible.builtin.service:

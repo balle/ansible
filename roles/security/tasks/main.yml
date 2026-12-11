@@ -1,6 +1,6 @@
 ---
 - name: Load os specific vars
-  ansible.builtin.include_vars: '{{ community.general.flatpak }}.yml'
+  ansible.builtin.include_vars: '{{ ansible_os_family }}.yml'
 
 - name: Include security components
   ansible.builtin.include_tasks: "{{ item }}.yml"
