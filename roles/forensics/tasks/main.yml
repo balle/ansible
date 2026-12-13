@@ -8,7 +8,32 @@
   ansible.builtin.package:
     name: 'autopsy'
     state: present
-  when: ansible_os_family != "OpenBSD"
+  when: ansible_os_family == "Debian"
+
+- name: Install pipx on Fedora
+  become: true
+  ansible.builtin.dnf:
+    name: pipx
+    state: present
+  when: ansible_distribution == 'Fedora'
+
+- name: Install Volatility 3
+  become: true
+  become_user: "{{ my_user }}"
+  ansible.builtin.command:
+    cmd: pipx install volatility3
+  args:
+    creates: "{{ my_home }}/.local/bin/vol"
+  register: vol_install
+  changed_when: "'installed package volatility3' in vol_install.stdout"
+
+- name: Install Plaso (log2timeline) container image for desktop user
+  become: true
+  become_user: "{{ my_user  }}"
+  containers.podman.podman_image:
+    name: docker.io/log2timeline/plaso
+    tag: latest
+    state: present
 
 - name: Install testdisk
   ansible.builtin.package:
@@ -19,11 +44,3 @@
   ansible.builtin.package:
     name: 'foremost'
     state: present
-
-- name: Install volatility framework
-  ansible.builtin.git:
-    clone: true
-    force: true
-    version: master
-    dest: '{{ my_home }}/volatility'
-    repo: https://github.com/volatilityfoundation/volatility

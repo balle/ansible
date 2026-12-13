@@ -2,6 +2,12 @@
 - name: Load os specific vars
   ansible.builtin.include_vars: "{{ ansible_os_family }}.yml"
 
+- name: Install rpmfusion-free-release-tainted
+  ansible.builtin.package:
+    name: "rpmfusion-free-release-tainted"
+    state: present
+  when: ansible_os_family != "RedHat"
+
 - name: Install dvdcss
   ansible.builtin.package:
     name: "{{ dvdcss_package }}"

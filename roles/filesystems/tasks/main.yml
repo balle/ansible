@@ -9,3 +9,13 @@
   ansible.builtin.package:
     name: hfsprogs
     state: present
+  when: ansible_os_family == "Debian"
+
+- name: Install hfsutils
+  ansible.builtin.package:
+    name: "{{ item }}"
+    state: present
+  loop:
+    - hfsutils
+    - hfsplus-tools
+  when: ansible_os_family == "RedHat"

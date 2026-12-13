@@ -32,11 +32,11 @@
     state: present
   when: ansible_os_family != "OpenBSD" and ansible_os_family != "Archlinux"
 
-- name: Install gxmessage
-  ansible.builtin.package:
-    name: gxmessage
-    state: present
-  when: ansible_os_family != "OpenBSD"
+# - name: Install gxmessage
+#   ansible.builtin.package:
+#     name: gxmessage
+#     state: present
+#   when: ansible_os_family != "OpenBSD"
 
 - name: Clone emacs config
   ansible.builtin.git:

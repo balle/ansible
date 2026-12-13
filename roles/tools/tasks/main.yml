@@ -32,16 +32,13 @@
     name: '{{ go_package }}'
     state: present
 
-- name: Check if gotop is installed
-  ansible.builtin.command: which gotop
+- name: Check if gotop is installed in PATH
+  ansible.builtin.shell: command -v gotop
+  environment:
+    PATH: "{{ my_home }}/.local/bin:/usr/local/bin:{{ ansible_env.PATH | default('/usr/bin:/bin') }}"
   register: gotop_check
-  ignore_errors: true
   changed_when: false
-
-- name: Check if gotop binary already exists
-  ansible.builtin.stat:
-    path: "{{ my_home }}/.local/bin/gotop"
-  register: gotop_bin
+  failed_when: false
 
 - name: Clone gotop repo
   ansible.builtin.git:
@@ -50,7 +47,7 @@
     depth: 1
     version: master
   register: gotop_src
-  when: not gotop_bin.exists
+  when: not gotop_check
 
 - name: Build gotop
   ansible.builtin.command:
@@ -69,8 +66,3 @@
   when:
     - gotop_check.rc == 1
     - gotop_src.changed
-
-- name: Install clustershell
-  ansible.builtin.package:
-    name: clustershell
-    state: present

@@ -1,3 +1,5 @@
 texlive_package: 'texlive-base'
 my_dict: "hunspell-de"
 my_dict_lang: 'de'
+mscorefonts: "mscore-fonts"
+fonts_ebgaramond: "texlive-ebgaramond" 

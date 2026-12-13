@@ -3,7 +3,7 @@
   ansible.builtin.package:
     name: docker
     state: present
-  when: ansible_os_family == "Debian" or ansible_os_family == "RedHat"
+  when: ansible_os_family == "Debian"
 
 - name: Install docker.io
   ansible.builtin.package:
@@ -17,11 +17,11 @@
     groups:
       - docker
     append: true
-  when: ansible_os_family == "Debian" or ansible_os_family == "RedHat"
+  when: ansible_os_family == "Debian"
 
 - name: Start docker service
   ansible.builtin.service:
     name: docker
     enabled: true
     state: started
-  when: ansible_os_family == "Debian" or ansible_os_family == "RedHat"
+  when: ansible_os_family == "Debian"

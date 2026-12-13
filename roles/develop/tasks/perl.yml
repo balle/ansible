@@ -23,6 +23,15 @@
     state: present
   when: ansible_os_family == 'RedHat'
 
+- name: Install Redhat requirements
+  ansible.builtin.package:
+    name: "{{ item }}"
+    state: present
+  loop:
+    - perl-Coro
+    - perl-LWP-Protocol-https
+  when: ansible_os_family == 'RedHat'
+
 - name: Install perlbrew
   ansible.builtin.package:
     name: perlbrew
@@ -32,6 +41,7 @@
   ansible.builtin.command: cpanm Perl::LanguageServer
   args:
     creates: "/usr/local/bin/perl-language-server"
+  become: true
 
 - name: Install Devel::Cover
   ansible.builtin.package:

@@ -39,10 +39,10 @@
 
 - name: Install mscorefonts
   ansible.builtin.package:
-    name: ttf-mscorefonts-installer
-    state: present
+    name: "{{ mscorefonts }}"
+    state: present  
 
 - name: Install fonts-ebgaramond
   ansible.builtin.package:
-    name: fonts-ebgaramond
+    name: "{{ fonts_ebgaramond }}"
     state: present

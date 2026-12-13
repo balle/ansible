@@ -5,6 +5,22 @@
     name: 'gnupg'
     state: present
 
+- name: Install macchanger
+  ansible.builtin.package:
+    name: macchanger
+    state: present
+  register: macchanger
+  when: ansible_os_family == "Debian" or ansible_os_family == "RedHat" or ansible_os_family == "Archlinux"
+
+- name: Configure macchanger
+  ansible.builtin.copy:
+    src: macchanger
+    dest: /etc/default/macchanger
+    owner: root
+    group: root
+    mode: "644"
+  when: ansible_os_family == "Debian"
+
 - name: Install unattended-upgrades
   ansible.builtin.package:
     name: 'unattended-upgrades'

@@ -32,14 +32,14 @@
     - ansible_os_family == "Debian"
     - "'i386' not in dpkg_foreign_archs.stdout_lines"
 
-- name: Enable the RPM Fusion repository
-  ansible.builtin.dnf:
-    name: "https://download1.rpmfusion.org/free/fedora/rpmfusion-free-release-{{ ansible_distribution_major_version }}.noarch.rpm"
-    state: present
-  when: ansible_os_family == 'RedHat'
-
 - name: Install Steam
   ansible.builtin.package:
     name: steam
+    state: present
+  when: ansible_os_family == "Debian" or ansible_os_family == "RedHat"
+
+- name: Install Lutris
+  ansible.builtin.package:
+    name: lutris
     state: present
   when: ansible_os_family == "Debian" or ansible_os_family == "RedHat"

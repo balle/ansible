@@ -28,11 +28,11 @@
     state: present
   when: ansible_os_family == "Debian"
 
-- name: Install spotify
-  community.general.flatpak:
-    name: "com.spotify.Client"
-    state: present
-  when: ansible_os_family == "Debian"
+# - name: Install spotify
+#   community.general.flatpak:
+#     name: "com.spotify.Client"
+#     state: present
+#   when: ansible_os_family == "Debian"
 
 - name: Install gimp
   community.general.flatpak:

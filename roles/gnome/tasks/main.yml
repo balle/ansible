@@ -2,27 +2,29 @@
 - name: Check current GNOME automount setting
   ansible.builtin.command: gsettings get org.gnome.desktop.media-handling automount
   register: gnome_automount
-  become: true
-  become_user: "{{ my_user }}"
   changed_when: false
 
 - name: Disable auto mount
   ansible.builtin.command: dbus-run-session gsettings set org.gnome.desktop.media-handling automount false
-  become: true
-  become_user: "{{ my_user }}"
   changed_when: true
   when: gnome_automount.stdout | trim != 'false'
 
 - name: Check current GNOME automount-open setting
   ansible.builtin.command: gsettings get org.gnome.desktop.media-handling automount-open
   register: gnome_automount_open
-  become: true
-  become_user: "{{ my_user }}"
   changed_when: false
 
 - name: Disable auto mount open
   ansible.builtin.command: dbus-run-session gsettings set org.gnome.desktop.media-handling automount-open false
-  become: true
-  become_user: "{{ my_user }}"
   changed_when: true
   when: gnome_automount_open.stdout | trim != 'false'
+
+- name: Show only programs on same desktop
+  ansible.builtin.command: dbus-run-session gsettings set org.gnome.shell.app-switcher current-workspace-only true
+  changed_when: true
+
+- name: Install Gnome Extension Manager
+  community.general.flatpak:
+    name: com.mattjakeman.ExtensionManager
+    remote: flathub
+    state: present

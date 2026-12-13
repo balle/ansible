@@ -5,7 +5,6 @@
 - name: Include security components
   ansible.builtin.include_tasks: "{{ item }}.yml"
   loop:
-    - aide
     - apparmor
     - kernel
     - packetfilter

@@ -12,11 +12,10 @@
     state: present
   when: ansible_os_family != 'OpenBSD' or ansible_os_family == 'Darwin'
 
-- name: Install jnettop
+- name: Install iftop
   ansible.builtin.package:
-    name: 'jnettop'
+    name: 'iftop'
     state: present
-
 
 - name: Install minicom
   ansible.builtin.package:
