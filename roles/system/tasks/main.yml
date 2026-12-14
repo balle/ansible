@@ -23,11 +23,12 @@
     mode: "600"
   notify: Reload sysctl
 
-- name: Hide pids from other users
-  ansible.builtin.blockinfile:
-    block: "proc                    /proc                   proc    nosuid,noexec,nodev,hidepid=2 0 0"
-    path: /etc/fstab
-  when: ansible_os_family == "Debian" or ansible_os_family == "RedHat" or ansible_os_family == "Archlinux"
+# results in problems with gdm
+# - name: Hide pids from other users
+#   ansible.builtin.blockinfile:
+#     block: "proc                    /proc                   proc    nosuid,noexec,nodev,hidepid=2 0 0"
+#     path: /etc/fstab
+#   when: ansible_os_family == "Debian" or ansible_os_family == "RedHat" or ansible_os_family == "Archlinux"
 
 - name: Copy journald config
   ansible.builtin.copy:

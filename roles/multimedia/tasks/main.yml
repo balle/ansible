@@ -16,6 +16,12 @@
     - "{{ gstreamer1_plugins_bad }}"
     - "{{ gstreamer1_plugins_ugly }}"
 
+- name: Install alsa-plugins-pulseaudio
+  ansible.builtin.package:
+    name: "alsa-plugins-pulseaudio"
+    state: present
+  when: ansible_os_family == "RedHat"
+
 - name: Install music player
   ansible.builtin.package:
     name: "{{ my_music_player }}"
