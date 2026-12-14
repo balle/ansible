@@ -22,3 +22,9 @@
     name: autoconf
     state: present
   when: ansible_os_family != 'OpenBSD'
+
+- name: Install conan
+  ansible.builtin.package:
+    name: conan
+    state: present
+  when: ansible_os_family == 'RedHat'
